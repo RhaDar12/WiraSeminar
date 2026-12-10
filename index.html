@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda | WiraSeminar</title>
+  <meta name="description" content="Rangkaian seminar kewirausahaan: informasi seminar, pendaftaran peserta, dan pemesanan tiket.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="lewati" href="#konten">Lewati ke konten</a>
+  <header class="header">
+    <nav class="wadah nav" aria-label="Navigasi utama">
+      <a href="index.html" class="logo" aria-label="WiraSeminar, beranda">Wira<em>Seminar</em><sup>®</sup></a>
+      <button class="tombol-menu" id="tombolMenu" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menuNav"><span></span><span></span></button>
+      <div class="menu-nav" id="menuNav">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="jadwal.html" class="nav-link">Jadwal</a>
+        <a href="daftar.html" class="nav-link">Daftar Peserta</a>
+        <a href="tiket.html" class="nav-link">Pesan Tiket</a>
+        <a href="tiket-saya.html" class="nav-link">Tiket Saya</a>
+        <span class="nav-peserta" id="navPeserta" hidden></span>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <section class="hero">
+      <div class="wadah">
+        <div class="hero-meta">
+          <span>(01) Seminar Kewirausahaan</span>
+          <span>Serang, Banten</span>
+          <span>Jan — Feb 2027</span>
+        </div>
+        <h1 class="hero-judul">Belajar bisnis <em>langsung</em> dari yang sudah <em>menjalaninya.</em></h1>
+        <div class="hero-bawah">
+          <div class="hero-teks">
+            <p>Empat seminar praktis tentang memulai usaha, pemasaran digital, pendanaan, dan branding. Daftar sekali, pesan tiket kapan saja.</p>
+            <div class="hero-aksi">
+              <a href="#seminar" class="tombol tombol--utama">Lihat Seminar <span aria-hidden="true">↓</span></a>
+              <a href="daftar.html" class="tombol tombol--garis">Daftar Peserta</a>
+            </div>
+          </div>
+          <aside class="kartu-hitung" id="kartuHitung" aria-live="polite">
+            <p class="kh-label">Seminar terdekat</p>
+            <h2 id="hitungJudul">Memuat…</h2>
+            <p class="meta" id="hitungMeta"></p>
+            <div class="hitung-mundur" id="hitungMundur">
+              <div><strong id="hHari">0</strong><span>Hari</span></div>
+              <div><strong id="hJam">0</strong><span>Jam</span></div>
+              <div><strong id="hMenit">0</strong><span>Menit</span></div>
+              <div><strong id="hDetik">0</strong><span>Detik</span></div>
+            </div>
+            <a href="tiket.html" class="tombol tombol--gelap tombol--penuh" id="hitungTombol">Pesan Tiket <span aria-hidden="true">→</span></a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-isi">
+        <span>Memulai Bisnis dari Nol</span><span>/</span><span>Digital Marketing untuk UMKM</span><span>/</span><span>Strategi Pendanaan &amp; Pitching</span><span>/</span><span>Membangun Brand yang Dipercaya</span><span>/</span>
+        <span>Memulai Bisnis dari Nol</span><span>/</span><span>Digital Marketing untuk UMKM</span><span>/</span><span>Strategi Pendanaan &amp; Pitching</span><span>/</span><span>Membangun Brand yang Dipercaya</span><span>/</span>
+      </div>
+    </div>
+
+    <section class="statistik" aria-label="Statistik">
+      <div class="wadah">
+        <div class="statistik-grid">
+          <div class="stat"><strong id="statSeminar">0</strong><span>Seminar</span></div>
+          <div class="stat"><strong id="statKuota">0</strong><span>Total kursi</span></div>
+          <div class="stat"><strong id="statPeserta">0</strong><span>Peserta terdaftar</span></div>
+          <div class="stat"><strong id="statTerjual">0</strong><span>Tiket terjual</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="seminar">
+      <div class="wadah">
+        <div class="judul-section">
+          <span class="nomor-section">(02)</span>
+          <h2>Informasi <em>Seminar</em></h2>
+          <p>Pilih kategori untuk menyaring seminar. Klik "Detail" untuk melihat materi, pembicara, dan harga tiket.</p>
+        </div>
+        <div class="filter" id="filterKategori" role="group" aria-label="Filter kategori"></div>
+        <div class="daftar-seminar" id="gridSeminar"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wadah">
+        <div class="judul-section judul-section--dua">
+          <div>
+            <span class="nomor-section">(03)</span>
+            <h2>Sering <em>ditanyakan</em></h2>
+          </div>
+          <p>Belum menemukan jawaban? Hubungi panitia lewat lokasi di bagian bawah halaman.</p>
+        </div>
+        <div class="faq" id="faq">
+          <div class="faq-item">
+            <button class="faq-tanya" type="button" aria-expanded="false">Apakah harus daftar peserta dulu sebelum pesan tiket?</button>
+            <div class="faq-jawab">Disarankan. Data peserta yang sudah terdaftar otomatis terisi di form pemesanan tiket, jadi kamu tidak perlu mengetik ulang.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-tanya" type="button" aria-expanded="false">Apa bedanya tiket Reguler, VIP, dan Mahasiswa?</button>
+            <div class="faq-jawab">Reguler mendapat akses seminar dan e-sertifikat. VIP mendapat kursi depan, makan siang, dan sesi foto dengan pembicara. Tiket Mahasiswa harganya lebih murah dan wajib mencantumkan NIM.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-tanya" type="button" aria-expanded="false">Apakah ada kode promo?</button>
+            <div class="faq-jawab">Ada. Gunakan kode <strong>WIRA10</strong> untuk diskon 10%. Pemesanan 5 tiket atau lebih juga otomatis mendapat potongan tambahan 5%.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-tanya" type="button" aria-expanded="false">Bagaimana jika saya batal hadir?</button>
+            <div class="faq-jawab">Buka halaman <a href="tiket-saya.html"><u>Tiket Saya</u></a>, lalu pilih "Batalkan" pada tiket yang bersangkutan. Kursi akan dikembalikan ke kuota.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wadah">
+        <a href="daftar.html" class="cta">
+          <span class="cta-kecil">Siap ikut seminar? Daftar sebagai peserta, lalu pesan tiketmu.</span>
+          <span class="cta-besar">Daftar <em>sekarang</em> <span class="cta-panah" aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modalDetail" role="dialog" aria-modal="true" aria-labelledby="modalJudul">
+    <div class="modal-isi">
+      <button class="modal-tutup" id="modalTutup" type="button" aria-label="Tutup detail">×</button>
+      <div id="modalKonten"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="wadah">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-ajak">Punya pertanyaan soal seminar?<br><em>Kami siap bantu.</em></p>
+        </div>
+        <div>
+          <h3>Halaman</h3>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="jadwal.html">Jadwal Kegiatan</a></li>
+            <li><a href="daftar.html">Daftar Peserta</a></li>
+            <li><a href="tiket.html">Pesan Tiket</a></li>
+            <li><a href="tiket-saya.html">Tiket Saya</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Lokasi</h3>
+          <address>Gedung Wira Convention<br>Serang, Banten</address>
+        </div>
+      </div>
+      <p class="footer-wordmark" aria-hidden="true">Wira<em>Seminar</em></p>
+      <p class="footer-bawah"><span>© <span id="tahun">2026</span> WiraSeminar</span><span>UAS Pemrograman Web 1 · Rhafa Darma Nakaula</span></p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/beranda.js"></script>
+</body>
+</html>

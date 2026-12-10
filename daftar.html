@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Peserta | WiraSeminar</title>
+  <meta name="description" content="Formulir pendaftaran peserta seminar kewirausahaan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="lewati" href="#konten">Lewati ke konten</a>
+  <header class="header">
+    <nav class="wadah nav" aria-label="Navigasi utama">
+      <a href="index.html" class="logo" aria-label="WiraSeminar, beranda">Wira<em>Seminar</em><sup>®</sup></a>
+      <button class="tombol-menu" id="tombolMenu" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menuNav"><span></span><span></span></button>
+      <div class="menu-nav" id="menuNav">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="jadwal.html" class="nav-link">Jadwal</a>
+        <a href="daftar.html" class="nav-link">Daftar Peserta</a>
+        <a href="tiket.html" class="nav-link">Pesan Tiket</a>
+        <a href="tiket-saya.html" class="nav-link">Tiket Saya</a>
+        <span class="nav-peserta" id="navPeserta" hidden></span>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <section class="judul-halaman">
+      <div class="wadah">
+        <span class="label-kecil">Pendaftaran Peserta</span>
+        <h1>Daftar sebagai <em>peserta</em></h1>
+        <p>Isi data diri sekali saja. Data ini akan dipakai otomatis saat kamu memesan tiket seminar.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wadah layout-form">
+        <div class="kotak" id="kotakForm">
+          <h2>Data Peserta</h2>
+          <form id="formDaftar" novalidate>
+            <div class="grup">
+              <label for="nama">Nama lengkap <span class="wajib">*</span></label>
+              <input type="text" id="nama" name="nama" class="input" autocomplete="name" placeholder="Nama sesuai KTP">
+              <small class="pesan-salah" id="salah-nama"></small>
+            </div>
+            <div class="grup-2">
+              <div class="grup">
+                <label for="email">Email <span class="wajib">*</span></label>
+                <input type="email" id="email" name="email" class="input" autocomplete="email" placeholder="nama@email.com">
+                <small class="pesan-salah" id="salah-email"></small>
+              </div>
+              <div class="grup">
+                <label for="hp">Nomor HP <span class="wajib">*</span></label>
+                <input type="tel" id="hp" name="hp" class="input" autocomplete="tel" placeholder="08xxxxxxxxxx">
+                <small class="pesan-salah" id="salah-hp"></small>
+              </div>
+            </div>
+            <div class="grup">
+              <span class="label">Status <span class="wajib">*</span></span>
+              <div class="radio-baris" id="pilihStatus">
+                <label class="opsi"><input type="radio" name="status" value="Umum"><span class="opsi-teks"><strong>Umum</strong><small>Pelaku usaha / karyawan</small></span></label>
+                <label class="opsi"><input type="radio" name="status" value="Mahasiswa"><span class="opsi-teks"><strong>Mahasiswa</strong><small>Masih aktif kuliah</small></span></label>
+              </div>
+              <small class="pesan-salah" id="salah-status"></small>
+            </div>
+            <div class="grup tersembunyi" id="grupNim">
+              <label for="nim">NIM <span class="wajib">*</span></label>
+              <input type="text" id="nim" name="nim" class="input" inputmode="numeric" placeholder="Nomor Induk Mahasiswa">
+              <small class="pesan-salah" id="salah-nim"></small>
+            </div>
+            <div class="grup">
+              <label for="instansi">Asal instansi / nama usaha</label>
+              <input type="text" id="instansi" name="instansi" class="input" placeholder="Opsional">
+            </div>
+            <div class="grup">
+              <label for="minat">Seminar yang paling diminati <span class="wajib">*</span></label>
+              <select id="minat" name="minat" class="input">
+                <option value="">— Pilih seminar —</option>
+              </select>
+              <small class="pesan-salah" id="salah-minat"></small>
+            </div>
+            <div class="grup">
+              <label class="centang"><input type="checkbox" id="setuju"> Saya menyetujui data ini digunakan panitia untuk keperluan seminar.</label>
+              <small class="pesan-salah" id="salah-setuju"></small>
+            </div>
+            <button type="submit" class="tombol tombol--gelap tombol--penuh">Daftar Sekarang</button>
+          </form>
+        </div>
+
+        <div class="kotak sukses tersembunyi" id="kotakSukses" tabindex="-1">
+          <div class="ikon-sukses">✓</div>
+          <h2>Pendaftaran berhasil!</h2>
+          <p id="teksSukses"></p>
+          <a href="tiket.html" class="tombol tombol--utama">Lanjut Pesan Tiket</a>
+        </div>
+
+        <aside class="kotak">
+          <h2>Kenapa daftar dulu?</h2>
+          <ul class="daftar-materi">
+            <li>Form tiket terisi otomatis</li>
+            <li>Bisa melihat semua tiket di halaman Tiket Saya</li>
+            <li>Mahasiswa bisa memesan tiket harga khusus</li>
+          </ul>
+          <p class="bantuan" style="margin-top:16px">Sudah pernah daftar dengan email yang sama? Kamu akan langsung masuk sebagai peserta tersebut.</p>
+          <p class="bantuan" id="jumlahPeserta" style="margin-top:8px"></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wadah">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-ajak">Punya pertanyaan soal seminar?<br><em>Kami siap bantu.</em></p>
+        </div>
+        <div>
+          <h3>Halaman</h3>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="jadwal.html">Jadwal Kegiatan</a></li>
+            <li><a href="daftar.html">Daftar Peserta</a></li>
+            <li><a href="tiket.html">Pesan Tiket</a></li>
+            <li><a href="tiket-saya.html">Tiket Saya</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Lokasi</h3>
+          <address>Gedung Wira Convention<br>Serang, Banten</address>
+        </div>
+      </div>
+      <p class="footer-wordmark" aria-hidden="true">Wira<em>Seminar</em></p>
+      <p class="footer-bawah"><span>© <span id="tahun">2026</span> WiraSeminar</span><span>UAS Pemrograman Web 1 · Rhafa Darma Nakaula</span></p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/daftar.js"></script>
+</body>
+</html>
