@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiket Saya | WiraSeminar</title>
+  <meta name="description" content="Daftar tiket seminar yang sudah dipesan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="lewati" href="#konten">Lewati ke konten</a>
+  <header class="header">
+    <nav class="wadah nav" aria-label="Navigasi utama">
+      <a href="index.html" class="logo" aria-label="WiraSeminar, beranda">Wira<em>Seminar</em><sup>®</sup></a>
+      <button class="tombol-menu" id="tombolMenu" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menuNav"><span></span><span></span></button>
+      <div class="menu-nav" id="menuNav">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="jadwal.html" class="nav-link">Jadwal</a>
+        <a href="daftar.html" class="nav-link">Daftar Peserta</a>
+        <a href="tiket.html" class="nav-link">Pesan Tiket</a>
+        <a href="tiket-saya.html" class="nav-link">Tiket Saya</a>
+        <span class="nav-peserta" id="navPeserta" hidden></span>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <section class="judul-halaman">
+      <div class="wadah">
+        <span class="label-kecil">Tiket Saya</span>
+        <h1>Riwayat <em>pemesanan</em> tiket</h1>
+        <p>Lihat e-tiket, cek status pesanan, atau batalkan tiket jika berhalangan hadir.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wadah">
+        <div class="bar-atas">
+          <div class="filter" id="filterStatus" role="group" aria-label="Filter status" style="margin:0">
+            <button type="button" class="chip aktif" data-status="Semua">Semua</button>
+            <button type="button" class="chip" data-status="Aktif">Aktif</button>
+            <button type="button" class="chip" data-status="Dibatalkan">Dibatalkan</button>
+          </div>
+          <p class="bantuan" id="ringkasTiket"></p>
+        </div>
+        <div class="daftar-tiket" id="daftarTiket"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wadah">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-ajak">Punya pertanyaan soal seminar?<br><em>Kami siap bantu.</em></p>
+        </div>
+        <div>
+          <h3>Halaman</h3>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="jadwal.html">Jadwal Kegiatan</a></li>
+            <li><a href="daftar.html">Daftar Peserta</a></li>
+            <li><a href="tiket.html">Pesan Tiket</a></li>
+            <li><a href="tiket-saya.html">Tiket Saya</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Lokasi</h3>
+          <address>Gedung Wira Convention<br>Serang, Banten</address>
+        </div>
+      </div>
+      <p class="footer-wordmark" aria-hidden="true">Wira<em>Seminar</em></p>
+      <p class="footer-bawah"><span>© <span id="tahun">2026</span> WiraSeminar</span><span>UAS Pemrograman Web 1 · Rhafa Darma Nakaula</span></p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/tiket-saya.js"></script>
+</body>
+</html>

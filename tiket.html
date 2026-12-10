@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesan Tiket | WiraSeminar</title>
+  <meta name="description" content="Pemesanan tiket seminar kewirausahaan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="lewati" href="#konten">Lewati ke konten</a>
+  <header class="header">
+    <nav class="wadah nav" aria-label="Navigasi utama">
+      <a href="index.html" class="logo" aria-label="WiraSeminar, beranda">Wira<em>Seminar</em><sup>®</sup></a>
+      <button class="tombol-menu" id="tombolMenu" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menuNav"><span></span><span></span></button>
+      <div class="menu-nav" id="menuNav">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="jadwal.html" class="nav-link">Jadwal</a>
+        <a href="daftar.html" class="nav-link">Daftar Peserta</a>
+        <a href="tiket.html" class="nav-link">Pesan Tiket</a>
+        <a href="tiket-saya.html" class="nav-link">Tiket Saya</a>
+        <span class="nav-peserta" id="navPeserta" hidden></span>
+      </div>
+    </nav>
+  </header>
+
+  <main id="konten">
+    <section class="judul-halaman">
+      <div class="wadah">
+        <span class="label-kecil">Pemesanan Tiket</span>
+        <h1>Pesan tiket <em>seminar</em></h1>
+        <p>Pilih seminar dan jenis tiket. Total harga dihitung otomatis, termasuk diskon promo dan pembelian rombongan.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wadah layout-form">
+        <div class="kotak">
+          <div class="info-peserta" id="infoPeserta"></div>
+          <form id="formTiket" novalidate>
+            <div class="grup">
+              <label for="pilihSeminar">Seminar <span class="wajib">*</span></label>
+              <select id="pilihSeminar" class="input"></select>
+              <small class="bantuan" id="infoKuota"></small>
+              <small class="pesan-salah" id="salah-seminar"></small>
+            </div>
+
+            <div class="grup">
+              <span class="label">Jenis tiket <span class="wajib">*</span></span>
+              <div class="pilihan-tiket" id="pilihanTiket"></div>
+              <small class="pesan-salah" id="salah-jenis"></small>
+            </div>
+
+            <div class="grup tersembunyi" id="grupNimTiket">
+              <label for="nimTiket">NIM <span class="wajib">*</span></label>
+              <input type="text" id="nimTiket" class="input" inputmode="numeric" placeholder="Wajib untuk tiket Mahasiswa">
+              <small class="pesan-salah" id="salah-nim"></small>
+            </div>
+
+            <div class="grup">
+              <span class="label">Jumlah tiket</span>
+              <div class="penghitung">
+                <button type="button" id="kurang" aria-label="Kurangi jumlah">−</button>
+                <input type="number" id="jumlah" value="1" min="1" max="10" aria-label="Jumlah tiket">
+                <button type="button" id="tambah" aria-label="Tambah jumlah">+</button>
+              </div>
+              <small class="bantuan">Maksimal 10 tiket per pesanan. Beli 5 tiket atau lebih dapat potongan 5%.</small>
+              <small class="pesan-salah" id="salah-jumlah"></small>
+            </div>
+
+            <div class="grup-2">
+              <div class="grup">
+                <label for="namaPemesan">Nama pemesan <span class="wajib">*</span></label>
+                <input type="text" id="namaPemesan" class="input" autocomplete="name">
+                <small class="pesan-salah" id="salah-nama"></small>
+              </div>
+              <div class="grup">
+                <label for="emailPemesan">Email <span class="wajib">*</span></label>
+                <input type="email" id="emailPemesan" class="input" autocomplete="email">
+                <small class="pesan-salah" id="salah-email"></small>
+              </div>
+            </div>
+
+            <div class="grup">
+              <label for="promo">Kode promo</label>
+              <div class="promo-baris">
+                <input type="text" id="promo" class="input" placeholder="Contoh: WIRA10">
+                <button type="button" class="tombol tombol--garis tombol--kecil" id="pakaiPromo">Pakai</button>
+              </div>
+              <small class="bantuan" id="infoPromo"></small>
+            </div>
+
+            <div class="grup">
+              <span class="label">Metode pembayaran <span class="wajib">*</span></span>
+              <div class="radio-baris">
+                <label class="opsi"><input type="radio" name="bayar" value="Transfer Bank"><span class="opsi-teks"><strong>Transfer Bank</strong></span></label>
+                <label class="opsi"><input type="radio" name="bayar" value="E-Wallet"><span class="opsi-teks"><strong>E-Wallet</strong></span></label>
+                <label class="opsi"><input type="radio" name="bayar" value="Bayar di Lokasi"><span class="opsi-teks"><strong>Bayar di Lokasi</strong></span></label>
+              </div>
+              <small class="pesan-salah" id="salah-bayar"></small>
+            </div>
+
+            <button type="submit" class="tombol tombol--gelap tombol--penuh" id="tombolPesan">Pesan Tiket</button>
+          </form>
+        </div>
+
+        <aside class="kotak ringkasan" aria-live="polite">
+          <h2>Ringkasan Pesanan</h2>
+          <dl>
+            <dt>Seminar</dt><dd id="rSeminar">-</dd>
+            <dt>Tanggal</dt><dd id="rTanggal">-</dd>
+            <dt>Jenis tiket</dt><dd id="rJenis">-</dd>
+            <dt>Harga satuan</dt><dd id="rHarga">-</dd>
+            <dt>Jumlah</dt><dd id="rJumlah">1</dd>
+            <dt>Subtotal</dt><dd id="rSubtotal">Rp0</dd>
+            <dt class="diskon">Diskon</dt><dd class="diskon" id="rDiskon">-Rp0</dd>
+          </dl>
+          <div class="total"><span>Total bayar</span><strong id="rTotal">Rp0</strong></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modalSukses" role="dialog" aria-modal="true" aria-labelledby="judulSukses">
+    <div class="modal-isi sukses">
+      <div class="ikon-sukses">✓</div>
+      <h2 id="judulSukses">Tiket berhasil dipesan!</h2>
+      <p id="teksPesanan"></p>
+      <div class="kode-tiket" id="kodePesanan"></div>
+      <div class="hero-aksi" style="justify-content:center">
+        <a href="tiket-saya.html" class="tombol tombol--gelap">Lihat Tiket Saya</a>
+        <button type="button" class="tombol tombol--garis" id="pesanLagi">Pesan Lagi</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="wadah">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-ajak">Punya pertanyaan soal seminar?<br><em>Kami siap bantu.</em></p>
+        </div>
+        <div>
+          <h3>Halaman</h3>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="jadwal.html">Jadwal Kegiatan</a></li>
+            <li><a href="daftar.html">Daftar Peserta</a></li>
+            <li><a href="tiket.html">Pesan Tiket</a></li>
+            <li><a href="tiket-saya.html">Tiket Saya</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Lokasi</h3>
+          <address>Gedung Wira Convention<br>Serang, Banten</address>
+        </div>
+      </div>
+      <p class="footer-wordmark" aria-hidden="true">Wira<em>Seminar</em></p>
+      <p class="footer-bawah"><span>© <span id="tahun">2026</span> WiraSeminar</span><span>UAS Pemrograman Web 1 · Rhafa Darma Nakaula</span></p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/tiket.js"></script>
+</body>
+</html>
