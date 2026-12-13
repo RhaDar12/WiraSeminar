@@ -17,7 +17,7 @@ function isiPilihanSeminar() {
     const opsi = document.createElement("option");
     opsi.value = s.id;
     const sisa = sisaKuota(s.id);
-    opsi.textContent = s.judul + " — " + formatTanggalPendek(s.tanggal) + (sisa <= 0 ? " (HABIS)" : "");
+    opsi.textContent = s.judul + " (" + formatTanggalPendek(s.tanggal) + ")" + (sisa <= 0 ? ", HABIS" : "");
     opsi.disabled = sisa <= 0;
     select.appendChild(opsi);
   });
@@ -71,7 +71,7 @@ function tampilkanPilihanTiket() {
 function tampilkanInfoKuota(seminar) {
   const sisa = sisaKuota(seminar.id);
   document.getElementById("infoKuota").textContent =
-    formatTanggal(seminar.tanggal) + " · Sisa " + sisa + " dari " + seminar.kuota + " kursi";
+    formatTanggal(seminar.tanggal) + ", sisa " + sisa + " dari " + seminar.kuota + " kursi";
 }
 
 function pasangEvent() {
@@ -266,7 +266,7 @@ function prosesPesanan() {
     valid = false;
   }
   if (h.jenis === "mahasiswa" && !/^[0-9]{8,15}$/.test(nim)) {
-    tulisSalah("nim", "Tiket mahasiswa wajib NIM (angka, 8–15 digit).", "nimTiket");
+    tulisSalah("nim", "Tiket mahasiswa wajib NIM (angka, 8 sampai 15 digit).", "nimTiket");
     valid = false;
   }
   if (nama.length < 3) {
@@ -312,7 +312,7 @@ function prosesPesanan() {
   simpanData(KEY_PESANAN, semua);
 
   document.getElementById("teksPesanan").textContent =
-    pesanan.jumlah + " tiket " + JENIS_TIKET[pesanan.jenis].label + " untuk \"" + h.seminar.judul + "\" · Total " + formatRupiah(pesanan.total) + " via " + pesanan.bayar + ".";
+    pesanan.jumlah + " tiket " + JENIS_TIKET[pesanan.jenis].label + " untuk \"" + h.seminar.judul + "\". Total " + formatRupiah(pesanan.total) + " via " + pesanan.bayar + ".";
   document.getElementById("kodePesanan").textContent = pesanan.kode;
   document.getElementById("modalSukses").classList.add("tampil");
   tampilkanInfoKuota(h.seminar);

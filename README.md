@@ -10,7 +10,7 @@
 ![jQuery](https://img.shields.io/badge/jQuery_3.7.1-0769AD?style=flat-square&logo=jquery&logoColor=white)
 ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white)
 
-[**Lihat Demo**](https://rhadar12.github.io/wiraseminar/) · [Penjelasan Kode](PENJELASAN-KODE.md)
+[**Lihat Demo**](https://rhadar12.github.io/wiraseminar/) | [Penjelasan Kode](PENJELASAN-KODE.md)
 
 ![Beranda WiraSeminar](docs/beranda.jpg)
 
@@ -139,9 +139,9 @@ Lalu buka `index.html` langsung di browser. Tidak perlu instalasi apa pun. Konek
 | Kode promo `UNPAM15` | 15% |
 | Membeli ≥ 5 tiket dalam satu pesanan | 5% tambahan |
 
-Tiket **Mahasiswa** wajib mencantumkan NIM (8–15 digit angka). Maksimal 10 tiket per pesanan.
+Tiket **Mahasiswa** wajib mencantumkan NIM (8 sampai 15 digit angka). Maksimal 10 tiket per pesanan.
 
-> **Catatan:** data tersimpan di LocalStorage browser masing-masing pengguna. Untuk mengulang dari awal, buka DevTools → Application → Local Storage → hapus data situs ini.
+> **Catatan:** data tersimpan di LocalStorage browser masing-masing pengguna. Untuk mengulang dari awal, buka DevTools, masuk ke tab Application, pilih Local Storage, lalu hapus data situs ini.
 
 ## Desain
 
@@ -158,5 +158,5 @@ Seluruh nama seminar, pembicara, dan lokasi pada aplikasi ini adalah data contoh
 ---
 
 <div align="center">
-<sub>Dibuat untuk UAS Pemrograman Web 1 · Universitas Pamulang Kampus Serang · 2026</sub>
+<sub>Dibuat untuk UAS Pemrograman Web 1, Universitas Pamulang Kampus Serang, 2026</sub>
 </div>

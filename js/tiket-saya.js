@@ -47,7 +47,7 @@ function tampilkanTiket() {
     }
   });
   document.getElementById("ringkasTiket").textContent =
-    semua.length + " pesanan · " + jumlahAktif + " aktif · total " + formatRupiah(totalBelanja);
+    semua.length + " pesanan, " + jumlahAktif + " aktif, total " + formatRupiah(totalBelanja);
 
   const hasil = semua.filter(function (p) {
     return filterStatus === "Semua" || p.status === filterStatus;

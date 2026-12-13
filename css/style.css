@@ -215,7 +215,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .info-baris li { display: flex; gap: 10px; }
 .info-baris li span:first-child { width: 92px; flex: none; padding-top: 2px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-2); }
 .daftar-materi li { padding: 10px 0 10px 28px; border-bottom: 1px solid var(--garis); position: relative; }
-.daftar-materi li::before { content: "→"; position: absolute; left: 0; color: var(--oranye); }
+.daftar-materi li::before { content: ""; position: absolute; left: 0; top: 21px; width: 12px; height: 2px; background: var(--oranye); }
 .tabel-harga { width: 100%; border-collapse: collapse; font-size: 15px; }
 .tabel-harga td { padding: 12px 0; border-bottom: 1px solid var(--garis); vertical-align: top; }
 .tabel-harga td:last-child { text-align: right; font-weight: 600; white-space: nowrap; padding-left: 12px; }
@@ -344,8 +344,7 @@ label .wajib, .label .wajib { color: var(--oranye-tua); }
 .tiket { background: var(--putih); border-radius: 20px; display: grid; grid-template-columns: 1fr auto; border: 1px solid var(--garis); overflow: hidden; }
 .tiket-utama { padding: 26px 28px; }
 .tiket-utama h3 { font-size: 30px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 600; margin: 12px 0 12px; }
-.tiket-meta { display: flex; gap: 6px 0; flex-wrap: wrap; font-size: 14px; color: var(--tinta-2); }
-.tiket-meta span + span::before { content: "·"; margin: 0 10px; }
+.tiket-meta { display: flex; gap: 6px 22px; flex-wrap: wrap; font-size: 14px; color: var(--tinta-2); }
 .tiket-samping {
   padding: 26px 28px; border-left: 1.5px dashed var(--garis-tebal); display: flex; flex-direction: column;
   justify-content: center; align-items: flex-end; gap: 14px; min-width: 240px; position: relative; background: var(--kertas);

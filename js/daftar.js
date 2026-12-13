@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", function () {
   for (const s of DATA_SEMINAR) {
     const opsi = document.createElement("option");
     opsi.value = s.id;
-    opsi.textContent = s.judul + " — " + formatTanggalPendek(s.tanggal);
+    opsi.textContent = s.judul + " (" + formatTanggalPendek(s.tanggal) + ")";
     selectMinat.appendChild(opsi);
   }
 
@@ -82,13 +82,13 @@ function validasi(d) {
   else if (!polaEmail.test(d.email)) salah.email = "Format email belum benar.";
 
   if (d.hp === "") salah.hp = "Nomor HP wajib diisi.";
-  else if (!polaHp.test(d.hp)) salah.hp = "Gunakan format 08xxxxxxxxxx (10–13 digit).";
+  else if (!polaHp.test(d.hp)) salah.hp = "Gunakan format 08xxxxxxxxxx (10 sampai 13 digit).";
 
   if (d.status === "") salah.status = "Pilih salah satu status.";
 
   if (d.status === "Mahasiswa") {
     if (d.nim === "") salah.nim = "NIM wajib diisi untuk mahasiswa.";
-    else if (!polaNim.test(d.nim)) salah.nim = "NIM hanya angka, 8–15 digit.";
+    else if (!polaNim.test(d.nim)) salah.nim = "NIM hanya angka, 8 sampai 15 digit.";
   }
 
   if (d.minat === "") salah.minat = "Pilih seminar yang diminati.";

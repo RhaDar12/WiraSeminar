@@ -81,7 +81,7 @@ function tampilkanSeminar(kategori) {
       "</div>" +
       '<ul class="bs-info">' +
         "<li><span>Tanggal</span>" + formatTanggal(s.tanggal) + "</li>" +
-        "<li><span>Waktu</span>" + s.jamMulai + "–" + s.jamSelesai + " WIB</li>" +
+        "<li><span>Waktu</span>" + s.jamMulai + " sampai " + s.jamSelesai + " WIB</li>" +
         "<li><span>Pembicara</span>" + s.pembicara + "</li>" +
       "</ul>" +
       '<div class="bs-aksi">' +
@@ -91,7 +91,7 @@ function tampilkanSeminar(kategori) {
         '<span class="teks-kuota">' + (s.kuota - sisa) + " / " + s.kuota + " kursi terisi</span>" +
         '<div class="kartu-aksi">' +
           '<button type="button" class="tombol tombol--garis tombol--kecil tombol-detail" data-id="' + s.id + '">Detail</button>' +
-          '<a class="tombol tombol--utama tombol--kecil" href="tiket.html?seminar=' + s.id + '">Pesan →</a>' +
+          '<a class="tombol tombol--utama tombol--kecil" href="tiket.html?seminar=' + s.id + '">Pesan</a>' +
         "</div>" +
       "</div>";
     grid.appendChild(baris);
@@ -107,7 +107,7 @@ function mulaiHitungMundur() {
   }
 
   document.getElementById("hitungJudul").textContent = seminar.judul;
-  document.getElementById("hitungMeta").textContent = formatTanggal(seminar.tanggal) + " · " + seminar.jamMulai + " WIB";
+  document.getElementById("hitungMeta").textContent = formatTanggal(seminar.tanggal) + ", pukul " + seminar.jamMulai + " WIB";
   document.getElementById("hitungTombol").href = "tiket.html?seminar=" + seminar.id;
 
   const target = new Date(seminar.tanggal + "T" + seminar.jamMulai + ":00").getTime();
@@ -148,7 +148,7 @@ function aturModal() {
     }
     let barisHarga = "";
     for (const jenis in s.harga) {
-      barisHarga += "<tr><td>" + JENIS_TIKET[jenis].label + " <small style=\"color:#5d6b6c\">— " + JENIS_TIKET[jenis].keterangan + "</small></td><td>" + formatRupiah(s.harga[jenis]) + "</td></tr>";
+      barisHarga += "<tr><td>" + JENIS_TIKET[jenis].label + "<br><small style=\"color:#5d6b6c\">" + JENIS_TIKET[jenis].keterangan + "</small></td><td>" + formatRupiah(s.harga[jenis]) + "</td></tr>";
     }
 
     konten.innerHTML =
@@ -156,7 +156,7 @@ function aturModal() {
       '<h3 id="modalJudul">' + s.judul + "</h3>" +
       '<p style="color:#5d6b6c">' + s.ringkasan + "</p>" +
       '<h4>Waktu & tempat</h4><ul class="info-baris">' +
-        "<li><span>Waktu</span><span>" + formatTanggal(s.tanggal) + ", " + s.jamMulai + "–" + s.jamSelesai + " WIB</span></li>" +
+        "<li><span>Waktu</span><span>" + formatTanggal(s.tanggal) + ", " + s.jamMulai + " sampai " + s.jamSelesai + " WIB</span></li>" +
         "<li><span>Lokasi</span><span>" + s.lokasi + "</span></li>" +
         "<li><span>Pembicara</span><span>" + s.pembicara + " (" + s.jabatanPembicara + ")</span></li>" +
         "<li><span>Kuota</span><span>Sisa " + sisaKuota(s.id) + " dari " + s.kuota + " kursi</span></li>" +

@@ -46,7 +46,7 @@ function tampilkanJadwal(s) {
     "<h2>" + s.judul + "</h2>" +
     '<ul class="info-baris">' +
       "<li><span>Tanggal</span><span>" + formatTanggal(s.tanggal) + "</span></li>" +
-      "<li><span>Waktu</span><span>" + s.jamMulai + "–" + s.jamSelesai + " WIB</span></li>" +
+      "<li><span>Waktu</span><span>" + s.jamMulai + " sampai " + s.jamSelesai + " WIB</span></li>" +
       "<li><span>Lokasi</span><span>" + s.lokasi + "</span></li>" +
       "<li><span>Pembicara</span><span>" + s.pembicara + "</span></li>" +
     "</ul>" +
